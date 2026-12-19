@@ -479,7 +479,7 @@ function maybeTriggerRevealChoreography() {
         render();
       }, delay);
       ui.revealTimers.push(t);
-      delay += 1780;
+      delay += 2150;
     });
   } else {
     delay = 1150;
