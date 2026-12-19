@@ -468,21 +468,32 @@ function maybeTriggerRevealChoreography() {
 
   let delay = 1450;
 
-  // Stage 2: 逐張翻開金庸秘笈破框特效
+  // Stage 2: 逐張翻開金庸秘笈專屬招式動畫
   if (events.length > 0) {
     events.forEach((ev, idx) => {
       const t = setTimeout(() => {
         ui.revealStep = 2;
         ui.revealShownManuals = idx + 1;
         sound.playManualBreakout(ev.flippedOutcome);
-        fx.showManualBanner(ev.playerName, ev.manual, ev.flippedOutcome);
+        fx.playManualMoveFX(ev.manualId, ev.playerName, ev.manual, ev.flippedOutcome);
         render();
       }, delay);
       ui.revealTimers.push(t);
-      delay += 1380;
+      delay += 1580;
     });
   } else {
     delay = 1150;
+  }
+
+  // 若有人以「🎭 虛招・空城計」贏下本回合，播專屬空城計動畫
+  const feints = res.stage2.feintBonuses || [];
+  if (feints.length > 0) {
+    const tFeint = setTimeout(() => {
+      sound.playTokenWin();
+      fx.playFeintWinFX(feints.map((f) => f.playerName).join('、'));
+    }, delay);
+    ui.revealTimers.push(tFeint);
+    delay += 1400;
   }
 
   // Stage 3: 最終戰報 + 愛心爆裂 / 奪令音效
@@ -1248,6 +1259,7 @@ function renderCodexModal() {
               <div style="font-size:11px;color:#facc15;margin-top:2px;">${m.origin}</div>
               <div style="font-size:11px;color:#94a3b8;font-style:italic;margin-top:4px;">${m.quote}</div>
               <div style="font-size:12px;color:#e2e8f0;margin-top:6px;line-height:1.45;">${m.desc}</div>
+              <button type="button" class="icon-pill" style="margin-top:8px;width:100%;justify-content:center;border-color:${m.color}88;color:#fef08a;" data-preview-manual="${m.id}">🎬 預覽招式動畫</button>
             </div>
           `;
         }).join('')}
@@ -1628,6 +1640,16 @@ document.getElementById('btn-close-codex').addEventListener('click', () => {
 codexModalEl.addEventListener('click', (e) => {
   if (e.target === codexModalEl) {
     codexModalEl.classList.add('hidden');
+    return;
+  }
+  const prevBtn = e.target.closest('[data-preview-manual]');
+  if (prevBtn) {
+    const m = MANUAL_MAP[prevBtn.dataset.previewManual];
+    if (m) {
+      sound.unlock();
+      sound.playManualBreakout(true);
+      fx.playManualMoveFX(m.id, '霓虹蛙掌門', m, true);
+    }
     return;
   }
   const btn = e.target.closest('[data-codex-tab]');
