@@ -166,12 +166,24 @@ setInterval(() => {
   }
 }, 600_000).unref();
 
+function getLanUrl() {
+  const ifaces = os.networkInterfaces();
+  for (const list of Object.values(ifaces)) {
+    for (const i of list || []) {
+      if (i.family === 'IPv4' && !i.internal) {
+        return `http://${i.address}:${PORT}`;
+      }
+    }
+  }
+  return null;
+}
+
 const server = http.createServer((req, res) => {
   const url = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
 
   if (url.pathname === '/api/health') {
     res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
-    res.end(JSON.stringify({ ok: true, game: '青蛙武林野球拳', engine: 'node-local', rooms: rooms.size }));
+    res.end(JSON.stringify({ ok: true, game: '青蛙武林野球拳', engine: 'node-local', rooms: rooms.size, lanUrl: getLanUrl() }));
     return;
   }
 

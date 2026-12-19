@@ -70,6 +70,7 @@ const ui = {
   wsError: '',
   onlineRoomCode: '',
   onlineView: null,
+  lanOrigin: null,
 
   // 當前選牌暫存
   selectedFistUid: null,
@@ -713,20 +714,28 @@ function renderHome() {
 }
 
 // === 線上房間等待大廳 ===
+function getShareBaseOrigin() {
+  const isLocal = location.hostname === '127.0.0.1' || location.hostname === 'localhost';
+  if (isLocal && ui.lanOrigin) return ui.lanOrigin;
+  return location.origin;
+}
+
 function renderOnlineLobby(view) {
   topModeSubEl.textContent = `🌐 線上房號：${view.roomCode}（${view.players.length}/6 人）`;
   const me = view.players.find((p) => p.id === view.yourPlayerId);
   const isHost = Boolean(me?.isHost);
-  const shareUrl = `${location.origin}${location.pathname}?room=${encodeURIComponent(view.roomCode)}`;
-  const qrSvg = renderQRCodeSVG(shareUrl, 132);
+  const baseOrigin = getShareBaseOrigin();
+  const shareUrl = `${baseOrigin}${location.pathname}?room=${encodeURIComponent(view.roomCode)}`;
+  const qrSvg = renderQRCodeSVG(shareUrl, 138);
 
   rootEl.innerHTML = `
     <div class="panel panel-glow-cyan">
       <div class="room-invite-box">
-        <div class="qr-frame">${qrSvg}</div>
+        <div class="qr-frame">${qrSvg || '<div style="width:138px;height:138px;display:grid;place-items:center;color:#0f172a;font-weight:900;font-size:12px;text-align:center;">請直接分享房號<br/>' + esc(view.roomCode) + '</div>'}</div>
         <div style="flex:1;min-width:190px;">
-          <div style="font-size:12px;color:#94a3b8;font-weight:800;">🏮 房號（掃描 QR Code 或輸入房號加入）</div>
+          <div style="font-size:12px;color:#94a3b8;font-weight:800;">🏮 房號（手機掃描 QR Code 或輸入房號加入）</div>
           <div class="room-code-big">${esc(view.roomCode)}</div>
+          <div style="font-size:11px;color:#22d3ee;word-break:break-all;margin-top:4px;">${esc(shareUrl)}</div>
           <div class="field-row" style="margin-top:8px;">
             <button id="btn-copy-link" class="btn btn-primary btn-sm" type="button">📋 複製邀請連結</button>
             <button id="btn-leave-room" class="btn btn-ghost btn-sm" type="button">← 離開房間</button>
@@ -1324,7 +1333,7 @@ rootEl.addEventListener('click', (e) => {
     return;
   }
   if (btn.id === 'btn-copy-link') {
-    const shareUrl = `${location.origin}${location.pathname}?room=${encodeURIComponent(ui.onlineRoomCode)}`;
+    const shareUrl = `${getShareBaseOrigin()}${location.pathname}?room=${encodeURIComponent(ui.onlineRoomCode)}`;
     navigator.clipboard?.writeText(shareUrl).then(() => showToast('📋 已複製邀請連結！快傳給朋友吧！')).catch(() => showToast(`房號：${ui.onlineRoomCode}`));
     sound.playClick();
     return;
@@ -1580,6 +1589,19 @@ codexModalEl.addEventListener('click', (e) => {
 // === 啟動初始化 ===
 fx.init();
 frogMaster.init();
+
+// 本機開服時自動取得區網 IP，讓電腦上的 QR Code 可直接被同 Wi-Fi 手機掃描連線
+if (location.protocol !== 'file:' && (location.hostname === '127.0.0.1' || location.hostname === 'localhost')) {
+  fetch('./api/health')
+    .then((r) => r.json())
+    .then((d) => {
+      if (d && d.lanUrl) {
+        ui.lanOrigin = d.lanUrl;
+        if (ui.screen === 'online_room' && ui.onlineView?.phase === 'lobby') render();
+      }
+    })
+    .catch(() => {});
+}
 
 // 若網址帶有 ?room=XXXX，自動切換到線上分頁並填入房號
 const initParams = new URLSearchParams(location.search);
