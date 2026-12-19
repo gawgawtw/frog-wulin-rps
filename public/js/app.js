@@ -330,6 +330,7 @@ function connectOnlineRoom(roomCode) {
       if (msg.type === 'state') {
         const prevPhase = ui.onlineView?.phase;
         ui.onlineView = msg.state;
+        ui.screen = 'online_room';
         if (prevPhase !== 'select' && msg.state.phase === 'select') {
           ui.selectedFistUid = null;
           ui.selectedCoverUid = 'FEINT';
@@ -346,12 +347,15 @@ function connectOnlineRoom(roomCode) {
     });
 
     ws.addEventListener('error', () => {
+      if (ui.ws !== ws) return;
       ui.wsStatus = 'error';
+      ui.screen = 'home';
       ui.wsError = '無法連線至多人伺服器（請確認已啟動 `node server.mjs` 或已部署至 Cloudflare Workers）。你也可以先切到「同機傳遞」或「單機快打 AI」！';
       render();
     });
 
     ws.addEventListener('close', () => {
+      if (ui.ws !== ws) return;
       if (ui.screen === 'online_room') {
         showToast('⚠️ 與房間連線中斷，可重新加入房號繼續');
       }
@@ -1251,6 +1255,15 @@ function renderCodexModal() {
 function render() {
   if (ui.screen === 'home') {
     renderHome();
+  } else if (ui.screen === 'online_room' && !ui.onlineView) {
+    rootEl.innerHTML = `
+      <div class="panel panel-glow-cyan" style="text-align:center;padding:34px 16px;">
+        <div style="font-size:40px;margin-bottom:8px;">🏮</div>
+        <h2 style="margin:0;color:#fef08a;">正在進入武林房間【${esc(ui.onlineRoomCode)}】...</h2>
+        <p style="font-size:13px;color:#94a3b8;margin:8px 0 16px;">正在同步大廳座位與金庸秘笈設定</p>
+        <button id="btn-leave-room" class="btn btn-ghost btn-sm" type="button">← 取消返回</button>
+      </div>
+    `;
   } else {
     const view = getCurrentView();
     if (!view) {
