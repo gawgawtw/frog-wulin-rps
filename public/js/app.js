@@ -1265,6 +1265,27 @@ function renderCodexModal() {
   `;
 }
 
+// 依目前遊戲階段自動切換賽博武俠動態配樂（江湖大廳 / 擂台決戰 / 賽點翻牌高潮）
+function syncBgmMood() {
+  if (ui.screen === 'home') {
+    sound.setBgmTheme('lobby');
+    return;
+  }
+  const view = getCurrentView();
+  if (!view || view.phase === 'lobby' || view.phase === 'gameover') {
+    sound.setBgmTheme('lobby');
+    return;
+  }
+  const matchPoint = (view.players || []).some(
+    (p) => !p.eliminated && p.tokens >= (view.config?.targetTokens || 5) - 1
+  );
+  if (view.phase === 'reveal' || view.phase === 'joker_pick' || matchPoint) {
+    sound.setBgmTheme('climax');
+  } else {
+    sound.setBgmTheme('battle');
+  }
+}
+
 // === 主渲染入口 ===
 function render() {
   if (ui.screen === 'home') {
@@ -1290,6 +1311,7 @@ function render() {
     }
   }
   renderPrivacyCurtain();
+  syncBgmMood();
 }
 
 // === 套用設定變更（線上送給伺服器 / 本機直接改草稿） ===
@@ -1556,11 +1578,36 @@ privacyEl.addEventListener('click', (e) => {
 });
 
 // 頂部工具列
+const btnBgm = document.getElementById('btn-bgm');
+function updateBgmButtonUI() {
+  if (!btnBgm) return;
+  const active = sound.bgmEnabled && !sound.muted;
+  btnBgm.style.opacity = active ? '1' : '0.45';
+  btnBgm.style.borderColor = active ? 'rgba(34, 211, 238, 0.65)' : '';
+  btnBgm.title = active ? '背景音樂：開（點此關閉）' : '背景音樂：關（點此開啟）';
+}
+updateBgmButtonUI();
+
+btnBgm?.addEventListener('click', () => {
+  sound.setBgmEnabled(!sound.bgmEnabled);
+  updateBgmButtonUI();
+  showToast(sound.bgmEnabled ? '🎵 賽博武俠配樂已開啟！' : '🎵 背景音樂已暫停');
+});
+
 document.getElementById('btn-sound').addEventListener('click', (e) => {
   sound.setMuted(!sound.muted);
   e.currentTarget.textContent = sound.muted ? '🔇' : '🔊';
+  updateBgmButtonUI();
   if (!sound.muted) sound.playClick();
 });
+
+// 瀏覽器首次點擊自動解鎖 Web Audio 並啟動動態配樂
+const unlockOnce = () => {
+  sound.unlock();
+  updateBgmButtonUI();
+};
+window.addEventListener('pointerdown', unlockOnce, { once: true, passive: true });
+window.addEventListener('keydown', unlockOnce, { once: true, passive: true });
 
 document.getElementById('btn-frog').addEventListener('click', (e) => {
   frogMaster.setEnabled(!frogMaster.enabled);
