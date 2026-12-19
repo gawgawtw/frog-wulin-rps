@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#060813" />
+  <title>青蛙武林野球拳｜賽博武俠心理博弈線上版</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- 頂部狀態與工具列 -->
+    <header class="top-bar">
+      <div class="brand-wrap">
+        <div class="brand-logo" aria-hidden="true">🐸</div>
+        <div>
+          <div class="brand-title">青蛙武林野球拳</div>
+          <div class="brand-sub" id="top-mode-sub">賽博武俠心理博弈・線上開房 ⇄ 同機傳遞</div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button id="btn-sound" class="icon-pill" type="button" title="音效開關">🔊</button>
+        <button id="btn-frog" class="icon-pill" type="button" title="蛙掌門開關">🐸</button>
+        <button id="btn-codex" class="icon-pill active-gold" type="button">📜 規則與24秘笈</button>
+      </div>
+    </header>
+
+    <!-- 主內容區（由 app.js 動態渲染大廳 / 線上房間 / 決戰擂台 / 結算封王） -->
+    <main id="app-root"></main>
+  </div>
+
+  <!-- 同機傳遞防偷看交接幕 -->
+  <div id="privacy-curtain" class="privacy-curtain hidden"></div>
+
+  <!-- 規則說明與 24 金庸秘笈圖鑑彈窗 -->
+  <div id="codex-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="規則與金庸秘笈圖鑑">
+    <div class="modal-box">
+      <div class="modal-head">
+        <strong style="font-size:16px;color:#fef08a;">📜 《青蛙武林野球拳》規則與 24 種金庸秘笈圖鑑</strong>
+        <button id="btn-close-codex" class="icon-pill" type="button">✕ 關閉</button>
+      </div>
+      <div class="modal-body" id="codex-body"></div>
+    </div>
+  </div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

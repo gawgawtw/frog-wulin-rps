@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 360" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="240" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0a0e24"/>
+      <stop offset="50%" stop-color="#130b2b"/>
+      <stop offset="100%" stop-color="#07111f"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="240" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fde047"/>
+      <stop offset="50%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#fef08a"/>
+    </linearGradient>
+    <linearGradient id="cyan" x1="0" y1="0" x2="240" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#22d3ee"/>
+      <stop offset="50%" stop-color="#a855f7"/>
+      <stop offset="100%" stop-color="#22d3ee"/>
+    </linearGradient>
+    <radialGradient id="orb" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="55%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#b45309" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="240" height="360" rx="18" fill="url(#bg)"/>
+  <!-- Cyber grid -->
+  <g opacity="0.16" stroke="#22d3ee" stroke-width="0.7">
+    <path d="M0 60 H240 M0 120 H240 M0 180 H240 M0 240 H240 M0 300 H240"/>
+    <path d="M40 0 V360 M80 0 V360 M120 0 V360 M160 0 V360 M200 0 V360"/>
+  </g>
+  <!-- Outer ornate borders -->
+  <rect x="9" y="9" width="222" height="342" rx="13" stroke="url(#gold)" stroke-width="2.2"/>
+  <rect x="16" y="16" width="208" height="328" rx="9" stroke="url(#cyan)" stroke-width="1" stroke-dasharray="6 4" opacity="0.75"/>
+  <!-- Corner clouds / brackets -->
+  <g stroke="url(#gold)" stroke-width="2.2" stroke-linecap="round">
+    <path d="M24 44 V24 H44"/>
+    <path d="M216 44 V24 H196"/>
+    <path d="M24 316 V336 H44"/>
+    <path d="M216 316 V336 H196"/>
+  </g>
+  <!-- Top & bottom diamond ornaments -->
+  <polygon points="120,26 132,38 120,50 108,38" fill="#0f172a" stroke="#22d3ee" stroke-width="1.6"/>
+  <circle cx="120" cy="38" r="4" fill="#facc15"/>
+  <polygon points="120,310 132,322 120,334 108,322" fill="#0f172a" stroke="#22d3ee" stroke-width="1.6"/>
+  <circle cx="120" cy="322" r="4" fill="#facc15"/>
+  <!-- Central Bagua Octagon -->
+  <circle cx="120" cy="180" r="82" fill="url(#orb)" opacity="0.18"/>
+  <polygon points="120,104 174,126 196,180 174,234 120,256 66,234 44,180 66,126" fill="#0b1024" fill-opacity="0.82" stroke="url(#gold)" stroke-width="2"/>
+  <polygon points="120,115 166,134 185,180 166,226 120,245 74,226 55,180 74,134" fill="none" stroke="#22d3ee" stroke-width="1.2" opacity="0.8"/>
+  <!-- Bagua trigrams (8 cyber bars) -->
+  <g stroke="#fde047" stroke-width="2.4" stroke-linecap="round" opacity="0.9">
+    <line x1="110" y1="110" x2="130" y2="110"/>
+    <line x1="110" y1="250" x2="118" y2="250"/><line x1="122" y1="250" x2="130" y2="250"/>
+    <line x1="50" y1="170" x2="50" y2="190"/>
+    <line x1="190" y1="170" x2="190" y2="178"/><line x1="190" y1="182" x2="190" y2="190"/>
+  </g>
+  <!-- Taiji / Yin-Yang core -->
+  <circle cx="120" cy="180" r="46" fill="#0f172a" stroke="url(#gold)" stroke-width="2.4"/>
+  <path d="M120 134 A46 46 0 0 1 120 226 A23 23 0 0 1 120 180 A23 23 0 0 0 120 134 Z" fill="#f8fafc" opacity="0.9"/>
+  <circle cx="120" cy="157" r="7" fill="#0f172a"/>
+  <circle cx="120" cy="203" r="7" fill="#f8fafc"/>
+  <!-- Stylized Cyber Frog Crown & Golden Orb Centerpiece -->
+  <circle cx="120" cy="180" r="24" fill="#090d1f" stroke="#22d3ee" stroke-width="2"/>
+  <!-- Conical Bamboo Hat (斗笠) silhouette -->
+  <path d="M96 176 L120 161 L144 176 Q120 182 96 176 Z" fill="url(#gold)" stroke="#090d1f" stroke-width="1.2"/>
+  <!-- Glowing Sapphire Frog Eyes -->
+  <circle cx="111" cy="185" r="5" fill="#22d3ee"/>
+  <circle cx="129" cy="185" r="5" fill="#22d3ee"/>
+  <circle cx="111" cy="185" r="2" fill="#ffffff"/>
+  <circle cx="129" cy="185" r="2" fill="#ffffff"/>
+  <!-- Confident Frog Smirk -->
+  <path d="M108 194 Q120 201 132 194" stroke="#facc15" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+  <!-- Vertical Cyber Circuit Accents -->
+  <g stroke="#f43f5e" stroke-width="1.4" opacity="0.65">
+    <path d="M120 56 V96"/>
+    <path d="M120 264 V304"/>
+    <circle cx="120" cy="76" r="3" fill="#f43f5e"/>
+    <circle cx="120" cy="284" r="3" fill="#f43f5e"/>
+  </g>
+</svg>

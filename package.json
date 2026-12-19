@@ -1,0 +1,13 @@
+{
+  "name": "frog-wulin-rps",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "《青蛙武林野球拳》賽博武俠心理博弈猜拳遊戲 — 支援線上多人即時開房與同機傳遞",
+  "scripts": {
+    "dev": "node server.mjs",
+    "test": "node test/engine.test.mjs",
+    "cf:dev": "npx wrangler dev",
+    "cf:deploy": "npx wrangler deploy"
+  }
+}
