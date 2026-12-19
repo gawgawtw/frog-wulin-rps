@@ -1139,38 +1139,90 @@ body::after {
   place-items: center;
   pointer-events: none;
   padding: 18px;
-  background: radial-gradient(circle, rgba(6, 8, 19, 0.55), transparent 72%);
-  transition: opacity 0.24s ease;
+  overflow: hidden;
+  background: radial-gradient(circle, rgba(6, 8, 19, 0.72) 0%, rgba(2, 4, 12, 0.45) 75%);
+  transition: opacity 0.25s ease;
 }
 .manual-banner-overlay.leaving { opacity: 0; }
 
+/* 格鬥遊戲斜向超必殺能量彩帶 (Cut-In Ribbon) */
+.mb-cutin-ribbon {
+  position: absolute;
+  left: -15vw;
+  right: -15vw;
+  height: 170px;
+  transform: rotate(-7deg);
+  background: linear-gradient(90deg, transparent 0%, var(--m-color, #22d3ee) 25%, #ffffff 50%, var(--m-color, #22d3ee) 75%, transparent 100%);
+  opacity: 0.24;
+  filter: blur(2px);
+  box-shadow: 0 0 60px var(--m-color, #22d3ee);
+  animation: ribbonSwipe 0.42s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes ribbonSwipe {
+  0% { transform: rotate(-7deg) scaleX(0.05) scaleY(2.2); opacity: 0.85; }
+  100% { transform: rotate(-7deg) scaleX(1) scaleY(1); opacity: 0.24; }
+}
+
 .manual-banner-card {
-  width: min(440px, 92vw);
-  padding: 18px 20px;
-  border-radius: 18px;
-  background: linear-gradient(145deg, rgba(10, 15, 36, 0.96), rgba(24, 16, 48, 0.96));
-  border: 2px solid var(--m-color, #22d3ee);
-  box-shadow: 0 0 42px var(--m-color, #22d3ee), 0 18px 40px rgba(0, 0, 0, 0.7);
+  position: relative;
+  width: min(460px, 92vw);
+  padding: 20px 22px 22px;
+  border-radius: 22px;
+  background: linear-gradient(145deg, rgba(8, 12, 30, 0.94), rgba(26, 12, 48, 0.95));
+  border: 2.5px solid var(--m-color, #22d3ee);
+  box-shadow:
+    0 0 60px var(--m-color, #22d3ee),
+    0 0 24px #ffffff44 inset,
+    0 22px 54px rgba(0, 0, 0, 0.82);
   text-align: center;
-  animation: bannerSlashIn 0.32s cubic-bezier(0.22, 1.35, 0.36, 1);
+  animation: bannerSlashIn 0.36s cubic-bezier(0.18, 1.45, 0.32, 1);
+  overflow: hidden;
 }
+
+.mb-ring-glow {
+  position: absolute;
+  inset: -40%;
+  background: conic-gradient(from 0deg, transparent 0%, var(--m-color, #22d3ee) 18%, transparent 36%, #facc15 55%, transparent 74%);
+  opacity: 0.14;
+  animation: spinAura 2.4s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes spinAura {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
 @keyframes bannerSlashIn {
-  from { transform: scale(0.76) skewX(-8deg); opacity: 0; }
-  to { transform: scale(1) skewX(0); opacity: 1; }
+  0% { transform: scale(1.65) skewX(-14deg); opacity: 0; filter: brightness(2.2); }
+  65% { transform: scale(0.95) skewX(3deg); opacity: 1; filter: brightness(1.15); }
+  100% { transform: scale(1) skewX(0); opacity: 1; filter: brightness(1); }
 }
-.mb-top { display: flex; justify-content: center; gap: 8px; align-items: center; font-size: 12px; font-weight: 800; color: #cbd5e1; }
-.mb-rev { background: #facc15; color: #111827; padding: 2px 8px; border-radius: 999px; font-weight: 900; }
-.mb-title { font-size: 28px; font-weight: 900; color: #fff; margin: 4px 0 2px; text-shadow: 0 0 18px var(--m-color, #22d3ee); }
-.mb-origin { font-size: 12px; color: #facc15; font-weight: 800; }
-.mb-quote { font-size: 13px; color: #e2e8f0; margin-top: 8px; font-style: italic; }
+.mb-top { position: relative; z-index: 2; display: flex; justify-content: center; gap: 8px; align-items: center; font-size: 13px; font-weight: 900; color: #e2e8f0; }
+.mb-rev { background: linear-gradient(135deg, #fde047, #f59e0b); color: #111827; padding: 3px 10px; border-radius: 999px; font-weight: 900; box-shadow: 0 0 14px rgba(250, 204, 21, 0.7); }
+.mb-title {
+  position: relative;
+  z-index: 2;
+  font-size: clamp(32px, 9vw, 42px);
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  color: #ffffff;
+  margin: 4px 0 3px;
+  text-shadow: 0 0 12px #ffffff, 0 0 28px var(--m-color, #22d3ee), 0 0 48px var(--m-color, #22d3ee);
+}
+.mb-origin { position: relative; z-index: 2; font-size: 13px; color: #fef08a; font-weight: 900; letter-spacing: 0.06em; }
+.mb-quote { position: relative; z-index: 2; font-size: 13px; color: #f1f5f9; margin-top: 8px; font-style: italic; }
 
 /* 24 招式專屬中央圖騰動態動畫 */
 .mb-emblem {
-  font-size: 54px;
-  line-height: 1.1;
+  position: relative;
+  z-index: 2;
+  font-size: 68px;
+  line-height: 1.05;
   margin: 0 auto 8px;
   display: inline-block;
-  filter: drop-shadow(0 0 18px var(--m-color, #22d3ee));
+  filter: drop-shadow(0 0 26px var(--m-color, #22d3ee)) drop-shadow(0 0 10px #ffffff);
 }
 .move-anim-spin { animation: moveSpin 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
 .move-anim-spin-rev { animation: moveSpinRev 0.95s cubic-bezier(0.22, 1, 0.36, 1); }

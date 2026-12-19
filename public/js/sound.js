@@ -520,17 +520,32 @@ class WulinSoundEngine {
     this._tone(440, 0.16, 'triangle', 0.14, 0.08, 660);
   }
 
-  playManualBreakout(isReversal = false) {
-    this.duckBgm(0.24, 1.05);
-    const pentatonic = isReversal
-      ? [392, 440, 523.25, 659.25, 783.99, 1046.5]
-      : [329.63, 392, 493.88, 587.33];
-    pentatonic.forEach((f, idx) => {
-      this._tone(f, 0.22, 'triangle', 0.14, idx * 0.042);
-    });
-    this._noise(0.18, 0.16, 0.06, 2000);
-    if (isReversal) {
-      this._tone(140, 0.32, 'sawtooth', 0.16, 0.18, 55);
+  playManualBreakout(isReversal = false, category = 'reverse') {
+    this.duckBgm(0.18, 1.35);
+    // 超必殺重低音衝擊波 (Sub-Bass Impact Drop)
+    this._tone(160, 0.42, 'sine', 0.28, 0, 38);
+    this._noise(0.28, 0.22, 0.02, 1400);
+
+    if (category === 'attack') {
+      // 暴擊奪令系：雷鳴劍氣＋重砲爆發
+      this._tone(240, 0.36, 'sawtooth', 0.18, 0.04, 52);
+      [440, 587.33, 698.46, 880, 1174.66].forEach((f, i) => this._tone(f, 0.2, 'sawtooth', 0.11, i * 0.036));
+    } else if (category === 'defense') {
+      // 護體反制系：金鐘梵音共鳴＋清亮氣盾
+      this._tone(523.25, 0.55, 'sine', 0.18, 0.03);
+      this._tone(783.99, 0.48, 'triangle', 0.14, 0.07);
+      this._tone(1046.5, 0.42, 'sine', 0.11, 0.12);
+    } else if (category === 'trick') {
+      // 詭計干擾系：急促詭譎古箏琶音＋電音滑音
+      [587.33, 523.25, 698.46, 880, 1046.5, 1396.9].forEach((f, i) => this._tone(f, 0.18, 'triangle', 0.13, i * 0.032));
+      this._tone(920, 0.28, 'sawtooth', 0.1, 0.14, 240);
+    } else {
+      // 逆轉變招系：乾坤顛倒掃頻＋五聲急奏
+      this._tone(220, 0.34, 'sawtooth', 0.14, 0.02, 880);
+      const pentatonic = isReversal
+        ? [392, 440, 523.25, 659.25, 783.99, 1046.5, 1318.5]
+        : [329.63, 392, 493.88, 587.33, 783.99];
+      pentatonic.forEach((f, idx) => this._tone(f, 0.22, 'triangle', 0.14, idx * 0.038));
     }
   }
 

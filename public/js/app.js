@@ -474,12 +474,12 @@ function maybeTriggerRevealChoreography() {
       const t = setTimeout(() => {
         ui.revealStep = 2;
         ui.revealShownManuals = idx + 1;
-        sound.playManualBreakout(ev.flippedOutcome);
+        sound.playManualBreakout(ev.flippedOutcome, ev.manual?.category);
         fx.playManualMoveFX(ev.manualId, ev.playerName, ev.manual, ev.flippedOutcome);
         render();
       }, delay);
       ui.revealTimers.push(t);
-      delay += 1580;
+      delay += 1780;
     });
   } else {
     delay = 1150;
@@ -1647,7 +1647,7 @@ codexModalEl.addEventListener('click', (e) => {
     const m = MANUAL_MAP[prevBtn.dataset.previewManual];
     if (m) {
       sound.unlock();
-      sound.playManualBreakout(true);
+      sound.playManualBreakout(true, m.category);
       fx.playManualMoveFX(m.id, '霓虹蛙掌門', m, true);
     }
     return;
