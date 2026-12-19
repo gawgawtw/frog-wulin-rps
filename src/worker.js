@@ -48,12 +48,13 @@ export class FrogRoomDO extends DurableObject {
     const url = new URL(request.url);
     const roomCode = (url.searchParams.get('room') || 'FROG').toUpperCase().slice(0, 6);
     const playerId = (url.searchParams.get('pid') || `p_${crypto.randomUUID().slice(0, 8)}`).slice(0, 32);
+    const autoName = url.searchParams.get('name');
 
     if (request.headers.get('Upgrade') !== 'websocket') {
       return new Response('Expected WebSocket', { status: 426 });
     }
 
-    this.ensureController(roomCode);
+    const ctrl = this.ensureController(roomCode);
 
     const pair = new WebSocketPair();
     const [client, server] = Object.values(pair);
@@ -61,6 +62,11 @@ export class FrogRoomDO extends DurableObject {
     // 使用 WebSocket Hibernation API 綁定玩家 ID
     this.ctx.acceptWebSocket(server, [playerId]);
     server.serializeAttachment({ playerId, roomCode });
+
+    if (autoName) {
+      const res = ctrl.handleMessage(playerId, { type: 'join', name: autoName });
+      if (res.broadcast) this.broadcastState();
+    }
 
     return new Response(null, { status: 101, webSocket: client });
   }

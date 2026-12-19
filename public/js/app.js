@@ -305,22 +305,27 @@ function connectOnlineRoom(roomCode) {
   ui.wsStatus = 'connecting';
   ui.wsError = '';
   ui.revealPlayedRoundKey = null;
+  ui.screen = 'online_room';
   render();
 
+  const nick = ui.nickname || '少俠蛙';
   const proto = location.protocol === 'https:' ? 'wss:' : 'ws:';
-  const wsUrl = `${proto}//${location.host}/ws?room=${encodeURIComponent(code)}&pid=${encodeURIComponent(ui.playerId)}`;
+  const wsUrl = `${proto}//${location.host}/ws?room=${encodeURIComponent(code)}&pid=${encodeURIComponent(ui.playerId)}&name=${encodeURIComponent(nick)}`;
 
   try {
     const ws = new WebSocket(wsUrl);
     ui.ws = ws;
 
     ws.addEventListener('open', () => {
+      if (ui.ws !== ws) return;
       ui.wsStatus = 'connected';
       ui.screen = 'online_room';
-      wsSend({ type: 'join', name: ui.nickname || '少俠蛙' });
-      const u = new URL(location.href);
-      u.searchParams.set('room', code);
-      history.replaceState(null, '', u.toString());
+      wsSend({ type: 'join', name: nick });
+      try {
+        const u = new URL(location.href);
+        u.searchParams.set('room', code);
+        history.replaceState(null, '', u.toString());
+      } catch {}
       frogMaster.say(`🌐 已連上武林房間【${code}】！分享房號或 QR Code 揪友開戰！`, 'cheer', 4000);
       render();
     });

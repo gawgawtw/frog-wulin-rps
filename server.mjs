@@ -204,13 +204,15 @@ const server = http.createServer((req, res) => {
     const ext = path.extname(resolved).toLowerCase();
     res.writeHead(200, {
       'Content-Type': MIME[ext] || 'application/octet-stream',
-      'Cache-Control': 'no-cache',
+      'Cache-Control': 'no-store, no-cache, must-revalidate',
+      'Pragma': 'no-cache',
+      'Expires': '0',
     });
     fs.createReadStream(resolved).pipe(res);
   });
 });
 
-server.on('upgrade', (req, socket) => {
+server.on('upgrade', (req, socket, head) => {
   const url = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
   if (url.pathname !== '/ws') {
     socket.destroy();
@@ -228,6 +230,7 @@ server.on('upgrade', (req, socket) => {
     .update(key + '258EAFA5-E914-47DA-95CA-C5AB0DC85B11')
     .digest('base64');
 
+  socket.setNoDelay(true);
   socket.write(
     'HTTP/1.1 101 Switching Protocols\r\n' +
     'Upgrade: websocket\r\n' +
@@ -237,9 +240,11 @@ server.on('upgrade', (req, socket) => {
 
   const roomCode = (url.searchParams.get('room') || 'FROG').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6) || 'FROG';
   const playerId = (url.searchParams.get('pid') || `p_${crypto.randomUUID().slice(0, 8)}`).slice(0, 32);
+  const autoName = url.searchParams.get('name');
   const room = getOrCreateRoom(roomCode);
   const ws = new SimpleWS(socket, { roomCode, playerId });
   room.clients.add(ws);
+  console.log(`[WS] 連線 room=${roomCode} pid=${playerId} name=${autoName || ''}`);
 
   ws.onMessage = (raw) => {
     room.lastActive = Date.now();
@@ -266,6 +271,20 @@ server.on('upgrade', (req, socket) => {
       broadcastState(room);
     }
   };
+
+  // 若連線網址已附帶 name，立即自動入房並主動推送房間狀態與 QR Code 資訊
+  if (autoName) {
+    const out = room.controller.handleMessage(playerId, { type: 'join', name: autoName });
+    if (out.error) {
+      ws.send(JSON.stringify({ type: 'error', message: out.error }));
+    } else if (out.broadcast) {
+      broadcastState(room);
+    }
+  }
+
+  if (head && head.length > 0) {
+    ws._onData(head);
+  }
 });
 
 server.listen(PORT, HOST, () => {
