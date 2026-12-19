@@ -1157,7 +1157,7 @@ function renderArena(view) {
 
     stageHtml = `
       <div class="panel panel-glow-gold" style="text-align:center;padding:24px 16px;">
-        <div style="font-size:56px;margin-bottom:6px;">👑🐸🏆</div>
+        <img src="./assets/frog-master.webp?v=8" alt="青蛙武林盟主" style="width:128px;height:128px;object-fit:contain;margin:0 auto 6px;display:block;filter:drop-shadow(0 0 22px rgba(250,204,21,0.7));" />
         <div style="font-size:12px;color:#22d3ee;font-weight:900;letter-spacing:0.1em;">青蛙武林盟主登基</div>
         <h2 style="margin:6px 0;font-size:28px;color:#fef08a;">${esc(winners.map((w) => w.name).join(' ＆ '))} 稱霸武林！</h2>
         <p style="font-size:13px;color:#cbd5e1;margin:0 0 16px;">歷經 ${view.round} 回合爾虞我詐的金庸秘笈對決，榮登江湖之巔！</p>

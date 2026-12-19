@@ -18,21 +18,9 @@ class FrogMasterWidget {
     root.className = 'frog-master-widget';
     root.innerHTML = `
       <div class="frog-speech" id="frog-speech" aria-live="polite"></div>
-      <div class="frog-avatar-shell" title="拖曳移動霓虹蛙掌門，點擊聽他吐槽">
+      <div class="frog-avatar-shell" title="拖曳移動江湖蛙掌門，點擊聽他吐槽">
         <div class="frog-aura-ring"></div>
-        <svg class="frog-wulin-hat" viewBox="0 0 120 52" fill="none" aria-hidden="true">
-          <defs>
-            <linearGradient id="hatGrad" x1="0" y1="0" x2="120" y2="52" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#1e293b"/>
-              <stop offset="50%" stop-color="#0f172a"/>
-              <stop offset="100%" stop-color="#1e1b4b"/>
-            </linearGradient>
-          </defs>
-          <path d="M8 42 L60 6 L112 42 Q60 52 8 42 Z" fill="url(#hatGrad)" stroke="#22d3ee" stroke-width="2.6"/>
-          <path d="M22 36 Q60 44 98 36" stroke="#facc15" stroke-width="2.2" fill="none"/>
-          <circle cx="60" cy="8" r="4.5" fill="#facc15"/>
-        </svg>
-        <img src="./assets/frog-master.webp" alt="霓虹蛙掌門" class="frog-img" draggable="false"/>
+        <img src="./assets/frog-master.webp?v=8" alt="江湖蛙掌門" class="frog-img" draggable="false"/>
         <div class="frog-gold-orb" title="武林金球">🟡</div>
       </div>
     `;

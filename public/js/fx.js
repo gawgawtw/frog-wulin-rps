@@ -66,30 +66,15 @@ const WUXIA_TOTEMS = {
       </g>
     </svg>`,
 
-  // 蛤蟆功（青蛙武林壓軸神功）：巨型金綠發光武聖蛙皇法相！
+  // 蛤蟆功（青蛙武林壓軸神功）：江湖劍俠蛙掌門真氣法相覺醒！
   frog: (c1, c2) => `
-    <svg viewBox="0 0 260 220" class="wuxia-totem-svg totem-frog" style="--tc1:${c1};--tc2:${c2}">
-      <defs>
-        <radialGradient id="fg" cx="50%" cy="55%" r="50%">
-          <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9"/>
-          <stop offset="45%" stop-color="${c1}" stop-opacity="0.55"/>
-          <stop offset="100%" stop-color="${c2}" stop-opacity="0"/>
-        </radialGradient>
-      </defs>
-      <ellipse cx="130" cy="126" rx="112" ry="78" fill="url(#fg)" opacity="0.65"/>
-      <g filter="drop-shadow(0 0 20px ${c1})" fill="none" stroke="#fffbe6" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round">
-        <!-- 賽博武俠斗笠光影 -->
-        <path d="M46 66 L130 22 L214 66 Q130 82 46 66 Z" fill="${c2}" fill-opacity="0.32" stroke="#fef08a"/>
-        <!-- 蓄力蹲伏巨蛙輪廓 -->
-        <path d="M56 146 C44 106 72 78 130 78 C188 78 216 106 204 146 C192 178 164 190 130 190 C96 190 68 178 56 146 Z" fill="${c1}" fill-opacity="0.22"/>
-        <!-- 雙目真氣金瞳 -->
-        <circle cx="96" cy="108" r="14" fill="#fef08a" fill-opacity="0.88" stroke="${c1}"/>
-        <circle cx="164" cy="108" r="14" fill="#fef08a" fill-opacity="0.88" stroke="${c1}"/>
-        <!-- 蓄力膨脹蛙腮與震天巨口 -->
-        <path d="M78 144 Q130 174 182 144" stroke="#fef08a" stroke-width="5"/>
-        <ellipse cx="130" cy="186" rx="96" ry="18" stroke="${c1}" stroke-width="3" stroke-dasharray="10 6"/>
-      </g>
-    </svg>`,
+    <div class="wuxia-frog-totem totem-frog" style="--tc1:${c1};--tc2:${c2}">
+      <svg viewBox="0 0 260 260" class="wuxia-frog-halo" aria-hidden="true">
+        <circle cx="130" cy="130" r="108" fill="none" stroke="${c2}" stroke-width="3" stroke-dasharray="12 8" opacity="0.85"/>
+        <circle cx="130" cy="130" r="88" fill="none" stroke="${c1}" stroke-width="4" opacity="0.9"/>
+      </svg>
+      <img src="./assets/frog-master.webp?v=8" alt="蛙聖法相" class="wuxia-frog-img" />
+    </div>`,
 
   // 易筋經 / 九陽神功：金色神聖蓮花太陽法陣
   lotus: (c1, c2) => `

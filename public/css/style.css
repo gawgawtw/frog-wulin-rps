@@ -89,16 +89,22 @@ body::after {
 }
 
 .brand-logo {
-  width: 34px;
-  height: 34px;
+  width: 36px;
+  height: 36px;
   border-radius: 10px;
-  background: linear-gradient(135deg, #1e1b4b, #0f172a);
+  background: radial-gradient(circle at 50% 45%, #16302a, #090d1f);
   border: 1.5px solid var(--neon-gold);
   display: grid;
   place-items: center;
-  font-size: 20px;
+  overflow: hidden;
   flex-shrink: 0;
   box-shadow: 0 0 14px rgba(250, 204, 21, 0.35);
+}
+.brand-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 18%;
 }
 
 .brand-title {
@@ -1004,8 +1010,8 @@ body::after {
 .frog-avatar-shell {
   pointer-events: auto;
   position: relative;
-  width: 78px;
-  height: 92px;
+  width: 98px;
+  height: 100px;
   cursor: grab;
   touch-action: none;
 }
@@ -1013,38 +1019,27 @@ body::after {
 
 .frog-aura-ring {
   position: absolute;
-  inset: 14px 4px 2px;
+  inset: 10px 6px 4px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(34, 211, 238, 0.28), transparent 72%);
-  filter: blur(4px);
-}
-
-.frog-wulin-hat {
-  position: absolute;
-  top: -12px;
-  left: 50%;
-  transform: translateX(-50%) rotate(-4deg);
-  width: 74px;
-  z-index: 3;
-  filter: drop-shadow(0 0 8px rgba(34, 211, 238, 0.65));
-  pointer-events: none;
+  background: radial-gradient(circle, rgba(52, 211, 153, 0.32) 0%, rgba(250, 204, 21, 0.16) 52%, transparent 74%);
+  filter: blur(5px);
 }
 
 .frog-img {
   position: relative;
   z-index: 2;
-  width: 78px;
-  height: 92px;
+  width: 98px;
+  height: 100px;
   object-fit: contain;
-  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.6));
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.72)) drop-shadow(0 0 10px rgba(52, 211, 153, 0.35));
 }
 
 .frog-gold-orb {
   position: absolute;
-  right: -4px;
-  top: 24px;
+  right: -2px;
+  top: 14px;
   z-index: 4;
-  font-size: 18px;
+  font-size: 16px;
   filter: drop-shadow(0 0 8px rgba(250, 204, 21, 0.95));
   animation: orbFloat 2.4s ease-in-out infinite;
 }
@@ -1174,6 +1169,30 @@ body::after {
   height: 100%;
   overflow: visible;
   opacity: 0;
+}
+
+.wuxia-frog-totem {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+}
+.wuxia-frog-halo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  animation: spinAura 3.5s linear infinite;
+}
+.wuxia-frog-img {
+  position: relative;
+  z-index: 2;
+  width: 82%;
+  height: 82%;
+  object-fit: contain;
+  filter: drop-shadow(0 0 26px var(--tc1, #84cc16)) drop-shadow(0 0 12px var(--tc2, #facc15));
 }
 
 .totem-slam {
@@ -1458,7 +1477,6 @@ body.fx-shake-heavy { animation: shakeH 0.45s ease; }
   .fist-card { min-height: 98px; padding: 7px 3px; }
   .fc-emoji { font-size: 24px; }
   .fc-name { font-size: 11px; }
-  .frog-avatar-shell { width: 64px; height: 76px; }
-  .frog-img { width: 64px; height: 76px; }
-  .frog-wulin-hat { width: 60px; top: -10px; }
+  .frog-avatar-shell { width: 82px; height: 84px; }
+  .frog-img { width: 82px; height: 84px; }
 }
